@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ SITE_NAME }} - Departments</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+    <div class="site-header card">
+        <h1>{{ SITE_NAME }}</h1>
+        <div class="tag">Departments</div>
+    </div>
+    <div class="card">
+    <h1> Department list </h1>
+    <a>Deleting the department would move the associated medicines to miscellaneous</a>
+        {% if categories | length == 0 %}
+            <p>No departments. Add a department now!</p>
+        {% else %}    
+            <table id = "all-categories">
+            <tr>
+                <th>SNo</th>
+                <th>Department Name</th>
+                <th>Actions</th>
+            </tr>
+            {% for category in categories %}
+                <tr>
+                    <td>{{loop.index}}</td>
+                    <td>{{category.cname}}</td>
+                    <td>
+                    {% if category.cid == 1 %}
+                        <a></a>
+                        <a></a>
+                    {% else %}
+                        <a href="/category/update/{{category.cid}}" type="button">Update</a>
+                        <a href="/category/delete/{{category.cid}}" type="button">Delete</a>
+                    {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+        <form method = "post">
+            <p>Add department</p>
+            <input name="cname" placeholder="Department Name" required/>
+            <button>Submit</button>
+        </form>
+        <a href={{url_for("product")}}> Add medicines to a department</a>
+</body>
+</html>

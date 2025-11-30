@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ SITE_NAME }} - {{ doctor.name }}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="site-header card">
+        <h1>{{ SITE_NAME }}</h1>
+        <div class="tag">Doctor Profile</div>
+      </div>
+      <div class="card">
+        <h2>{{ doctor.name }}</h2>
+        <p><strong>Specialization:</strong> {{ doctor.specialization }}</p>
+        <p>
+          <strong>Availability:</strong>
+          <span class="small">{{ doctor.availability }}</span>
+        </p>
+        {% if message %}
+        <div class="notice error">{{ message }}</div>
+        {% endif %}
+
+        <h3>Book an Appointment</h3>
+        <form method="post" action="{{ url_for('book', did=doctor.did) }}">
+          <input
+            name="username"
+            placeholder="Your username (registered)"
+            required
+            class="full"
+          />
+          <input name="date" placeholder="YYYY-MM-DD" required />
+          <input name="time" placeholder="HH:MM" required />
+          <button>Book</button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

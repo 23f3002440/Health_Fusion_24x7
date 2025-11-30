@@ -1,0 +1,52 @@
+:root{
+    --primary:#0077b6; /* hospital blue */
+    --accent:#00b4d8;
+    --muted:#6b7280;
+    --bg:#f8fafc;
+    --card:#ffffff;
+    --success:#16a34a;
+    --danger:#ef4444;
+    --max-width:1100px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#0f172a}
+
+.container{max-width:var(--max-width);margin:24px auto;padding:16px}
+.site-header{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,var(--primary),var(--accent));color:white;padding:12px 20px;border-radius:8px}
+.site-header h1{margin:0;font-size:1.25rem}
+.site-header .tag{opacity:0.9;font-size:0.9rem}
+
+.card{background:var(--card);padding:16px;border-radius:8px;box-shadow:0 1px 3px rgba(2,6,23,0.06);margin-top:16px}
+
+form input, form select, form button{display:block;width:100%;padding:10px;margin:8px 0;border-radius:6px;border:1px solid #e6eef6}
+form input[type="password"]{letter-spacing:0.12em}
+form button{background:var(--primary);color:#fff;border:none;cursor:pointer}
+form button.secondary{background:#fff;color:var(--primary);border:1px solid rgba(0,0,0,0.06)}
+
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{padding:10px;border-bottom:1px solid #eef2f7;text-align:left}
+th{background:transparent;color:var(--muted);font-weight:600}
+
+.actions a{display:inline-block;margin-right:8px;padding:6px 10px;border-radius:6px;background:var(--accent);color:#003049;text-decoration:none}
+.btn-danger{background:var(--danger);color:white}
+
+.muted{color:var(--muted);font-size:0.95rem}
+.notice{padding:10px;border-radius:6px;margin-top:8px}
+.notice.error{background:#fff5f5;border:1px solid #ffdddd;color:var(--danger)}
+.notice.success{background:#f0fff4;border:1px solid #e6ffed;color:var(--success)}
+
+@media (min-width:700px){
+    form input, form select{width:48%;display:inline-block}
+    form input.full{width:100%}
+}
+
+.small{font-size:0.9rem}
+.center{text-align:center}
+
+.prescription-total{font-weight:700;padding:12px}
+
+.footer{margin-top:24px;text-align:center;color:var(--muted);font-size:0.9rem}
+
+/* accessibility tweaks */
+a:focus, button:focus, input:focus{outline:3px solid rgba(0,119,182,0.12);outline-offset:2px}

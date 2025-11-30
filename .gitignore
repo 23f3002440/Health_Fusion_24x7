@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# SQLite DB
+*/instance/*.db
+*.db
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Byte-compiled / compiled files
+*.pyc
+
+# Logs
+*.log
+
+# Ignore python environment created by this tool
+E:/MAD1/.venv/

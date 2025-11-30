@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ SITE_NAME }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+    <div class="site-header card">
+        <h1>{{ SITE_NAME }}</h1>
+        <div class="tag">24x7 Hospital Management</div>
+    </div>
+    <div class="card">
+    <form method="post">            
+        <p class="small">Sign in to {{ SITE_NAME }}</p>
+        <input name="username" type="username" placeholder="username" required/>
+        <input name="password" type="password" placeholder="password" required/>
+        <button>Login</button>
+        <a href={{url_for('register')}}>Register</a>
+        <a href={{url_for('admin')}}>Admin login</a>
+    </form>
+    {%if again%}
+        <a>Incorrect username or password</a>
+    {%endif%}
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ SITE_NAME }} - Inventory</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+    <div class="site-header card">
+        <h1>{{ SITE_NAME }}</h1>
+        <div class="tag">Medicine Inventory</div>
+    </div>
+    <div class="card">
+    <h2>Medicine list</h2>
+        {% if products | length == 0 %}
+            <p>No medicines. Add medicines now!</p>
+        {% else %}    
+            <table id = "all-products">
+            <tr>
+                <th>SNo</th>
+                <th>Medicine Name</th>
+                <th>Unit Price (INR)</th>
+                <th>Stock</th>
+                <th>Department</th>
+                <th>Actions</th>
+            </tr>
+            {% for product in products %}
+                <tr>
+                    <td>{{loop.index}}</td>
+                    <td>{{product.pname}}</td>
+                    <td>{{product.pprice}}</td>
+                    <td>{{product.pcount}}</td>
+                    <td>{{categorydict[product.pcid]}}</td>
+                    <td>
+                    <a href="/product/update/{{product.pid}}" type="button">Update</a>
+                    <a href="/product/delete/{{product.pid}}" type="button">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+        <form method = "post">
+            <p>Add medicine</p>
+            <input name="pname" placeholder="Medicine Name" required >
+            <input name="pprice" placeholder="Unit Price" required >
+            <input name="pcount" placeholder="Stock" required >
+            <select name="pcid">
+                {%for category in categories%}
+                <option value={{category.cid}}>{{category.cname}}</option>
+                {%endfor%}
+            </select>
+            <button>Submit</button>
+        </form>
+        <a href={{url_for("category")}}> Create a department for the medicine</a>
+        {%if was_price_negative%}
+            <div><a>The price cannot be negative</a></div>
+        {%endif%}       
+        {%if was_count_negative%}
+            <div><a>The stock cannot be negative</a></div>
+        {%endif%}
+</body>
+</html>

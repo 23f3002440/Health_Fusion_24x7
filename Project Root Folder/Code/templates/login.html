@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ SITE_NAME }} - Patient Portal</title>
+    <!-- Notice how the CSS is added -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+    <div class="site-header card">
+        <h1>{{ SITE_NAME }}</h1>
+        <div class="tag">Patient Portal</div>
+    </div>
+    <div class="card">
+    <h2>Patient Portal</h2>
+    <form method="post" action="/login">
+    <table>
+        <thead>
+            <tr>
+                <th>Department</th>
+                <th>Medicine</th>
+                <th>Stock</th>
+                <th>Unit Price</th>
+                <th>Add to prescription</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+                <tr>
+                    <td>{{ product.category.cname }}</td>
+                    <td>{{ product.pname }}</td>
+                    <td>{{ product.pcount }}</td>
+                    <td>{{ product.pprice }}</td>
+                    {% if product.pcount == 0%}
+                        <td>Out of Stock</td>
+                    {%else%}
+                        <td><input name={{product.pid}} placeholder="count"></td>
+                    {%endif%}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <button>Submit</button>
+    </form>
+    <a href={{url_for("search")}}>Search by medicine or department name</a>
+    {%if product_count_negative%}
+        <div><a>More items requested than available</a></div>
+    {%endif%}
+</body>
+</html>

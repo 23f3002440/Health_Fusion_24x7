@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ SITE_NAME }} - Update Medicine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+    <div class="site-header card">
+        <h1>{{ SITE_NAME }}</h1>
+        <div class="tag">Update Medicine</div>
+    </div>
+    <div class="card">
+    <h1>Update medicine details</h1>
+    <p>Name: {{product.pname}}, Stock: {{product.pcount}}, Department: {{categorydict[product.pcid]}}, Price: {{product.pprice}}</p>        
+    <form method="post">
+        <p>Update details</p>
+        <input name="pname" placeholder="new name"/>            
+        <select name="change_count">
+            <option value="add">Add stock</option>
+            <option value="remove">Remove stock</option>
+        </select>
+        <input name="pcount" placeholder="count"/>
+        <select name="change_category">
+            <option value="none">Select an Option</option>
+            {%for category in categories%}
+            <option value={{category.cid}}>{{category.cname}}</option>
+            {%endfor%}
+        </select>
+        <input name="pprice" placeholder="price"/>
+        <button>Submit</button>
+    </form>
+    <a href={{url_for("category")}}> Create a department for the medicine</a>
+    {%if was_price_negative%}
+        <div><a>The price cannot be negative</a></div>
+    {%endif%}       
+    {%if was_count_negative%}
+        <div><a>The stock cannot be negative</a></div>
+    {%endif%}
+    {%if is_count_becoming_negative%}
+        <div><a>The stock of medicines is becoming negative</a></div>
+    {%endif%}
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ SITE_NAME }} - Doctors</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="site-header card">
+        <h1>{{ SITE_NAME }}</h1>
+        <div class="tag">Doctors</div>
+      </div>
+      <div class="card">
+        <h2>Available Doctors</h2>
+        {% if doctors | length == 0 %}
+        <p class="muted">No doctors available.</p>
+        {% else %}
+        <table>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Specialization</th>
+            <th>Availability</th>
+            <th>Actions</th>
+          </tr>
+          {% for doc in doctors %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ doc.name }}</td>
+            <td>{{ doc.specialization }}</td>
+            <td class="small">{{ doc.availability }}</td>
+            <td class="actions">
+              <a href="{{ url_for('doctor_profile', did=doc.did) }}">View</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </table>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>

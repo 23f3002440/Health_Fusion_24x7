@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ SITE_NAME }} - Admin Overview</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+    <div class="site-header card">
+        <h1>{{ SITE_NAME }}</h1>
+        <div class="tag">Admin Overview</div>
+    </div>
+    <div class="card">
+    <h1>Overview</h1>
+    <table>
+        <tr>
+        <th>Available Products</th>
+        </tr>
+            {% for product in products %}
+                <tr>
+                    <td>{{ product.pname }}</td>
+                </tr>
+            {% endfor %}
+        <tr>
+        <tr>
+            <td ><a href={{ url_for("product") }}>Product update</a></td>
+        </tr>
+        <th>Current Categories<th>
+        </tr>
+            {% for category in categories %}
+            <tr>
+                <td>{{ category.cname }}</td>
+            </tr>
+            {% endfor %}
+        <tr>
+            <td ><a href={{ url_for("category") }}>Category updates</a></td>
+        </tr>
+    </table>
+</body>
+</html>

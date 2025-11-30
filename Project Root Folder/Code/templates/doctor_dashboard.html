@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ SITE_NAME }} - Doctor Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="site-header card">
+        <h1>{{ SITE_NAME }}</h1>
+        <div class="tag">Doctor Dashboard</div>
+      </div>
+      <div class="card">
+        <h2>
+          Appointments for {% if doctorname %}{{ doctorname }}{% else
+          %}Unknown{% endif %}
+        </h2>
+        {% if message %}
+        <div class="notice error">{{ message }}</div>
+        {% endif %} {% if appointments | length == 0 %}
+        <p class="muted">No appointments found.</p>
+        {% else %}
+        <table>
+          <tr>
+            <th>#</th>
+            <th>Patient</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+          {% for appt in appointments %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ appt.patient_name }}</td>
+            <td>{{ appt.date }}</td>
+            <td>{{ appt.time }}</td>
+            <td>{{ appt.status }}</td>
+            <td class="actions">
+              <a
+                href="{{ url_for('complete_appointment', appt_id=appt.appt_id) }}"
+                >Complete</a
+              >
+            </td>
+          </tr>
+          {% endfor %}
+        </table>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>

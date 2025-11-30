@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ SITE_NAME }} - Search Result</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="site-header card">
+        <h1>{{ SITE_NAME }}</h1>
+        <div class="tag">Search</div>
+      </div>
+      <div class="card center">
+        {%if is_product and product%}
+        <div class="notice success">Medicine found</div>
+        {%elif is_product and not product%}
+        <div class="notice error">Medicine not found</div>
+        {%elif not is_product and category%}
+        <div class="notice success">Department found</div>
+        {%else%}
+        <div class="notice error">Department not found</div>
+        {%endif%}
+      </div>
+    </div>
+  </body>
+</html>

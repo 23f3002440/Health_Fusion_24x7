@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ SITE_NAME }} - Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+    <div class="site-header card">
+        <h1>{{ SITE_NAME }}</h1>
+        <div class="tag">Create Patient Account</div>
+    </div>
+    <div class="card">
+    <form method="post">
+
+        <p>Register</p>
+        <input name="fname" placeholder="first name" required class="full"/>            
+        <input name="lname" placeholder="last name" class="full"/>
+        <input name="username" placeholder="username" required class="full"/>
+        <input type="password" name="password" placeholder="password" required class="full"/>
+
+        <button>Register</button>
+        <a href={{url_for('index')}}>Back to sign in</a>
+    </form>
+    {%if again%}
+        <div class="notice error">User exists</div>
+    {%endif%}
+    </div>
+    </div>
+</body>
+</html>

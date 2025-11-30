@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ SITE_NAME }} - Complete Appointment</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="site-header card">
+        <h1>{{ SITE_NAME }}</h1>
+        <div class="tag">Complete Appointment</div>
+      </div>
+      <div class="card">
+        <h2>Appointment: {{ appointment.appt_id }}</h2>
+        <p><strong>Patient ID:</strong> {{ appointment.patient_id }}</p>
+        <p><strong>Doctor:</strong> {{ appointment.doctor.name }}</p>
+        <p>
+          <strong>Date/Time:</strong> {{ appointment.date }} {{ appointment.time
+          }}
+        </p>
+
+        <form method="post">
+          <input name="diagnosis" placeholder="Diagnosis" required />
+          <input name="prescription" placeholder="Prescription" />
+          <input name="notes" placeholder="Notes" />
+          <button>Complete & Save</button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
